@@ -1,3 +1,4 @@
+
 import re
 
 
@@ -6,41 +7,30 @@ def identify_question_intent(question):
     Identify the type of information requested by the user.
     """
 
-    question = question.lower()
+    question = question.lower().strip()
 
     intent_keywords = {
         "objectives": [
-            "objective",
-            "objectives",
-            "goal",
-            "goals",
-            "purpose",
-            "aim",
-            "aims"
+            "objective", "objectives",
+            "goal", "goals", "purpose",
+            "aim", "aims"
         ],
         "architecture": [
-            "architecture",
-            "architectural design",
-            "design",
-            "workflow",
-            "structure"
+            "architecture", "architectural design",
+            "design", "workflow", "structure"
         ],
         "status": [
-            "development status",
-            "current status",
-            "status",
-            "progress"
+            "development status", "current status",
+            "status", "progress"
         ],
         "technologies": [
-            "technologies",
-            "technology",
-            "tech stack",
-            "tools",
-            "libraries",
-            "frameworks"
+            "technologies", "technology",
+            "tech stack", "tools",
+            "libraries", "frameworks"
         ]
     }
 
+    # Check for recognised question intents
     for intent, keywords in intent_keywords.items():
 
         for keyword in keywords:
@@ -48,7 +38,22 @@ def identify_question_intent(question):
             if keyword in question:
                 return intent
 
-    return "overview"
+    # Recognise general overview questions
+    overview_patterns = [
+        r"\btell me about\b",
+        r"\bdescribe\b",
+        r"\bgive me an overview\b",
+        r"\bwhat is\b.*\boverview\b",
+        r"\bexplain\b"
+    ]
+
+    for pattern in overview_patterns:
+
+        if re.search(pattern, question):
+            return "overview"
+
+    # Do not assume unknown questions are overview questions
+    return "unsupported"
 
 
 def extract_objectives(results):
@@ -133,7 +138,8 @@ def generate_response(question, results):
     elif intent == "technologies":
         response = None
 
-    else:
+    elif intent == "overview":
+
         response_parts = []
 
         for result in results:
@@ -153,9 +159,13 @@ def generate_response(question, results):
 
         response = "\n\n".join(response_parts)
 
+    else:
+        # Reject questions that do not match a supported intent
+        response = None
+
     if not response:
         return (
-            "I don't have enough specific information "
+            "I don't have enough information "
             "to answer that question."
         )
 

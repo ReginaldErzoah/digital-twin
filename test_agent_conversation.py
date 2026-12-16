@@ -10,10 +10,13 @@ conversation = create_conversation()
 
 questions = [
     "Tell me about Asaase Sense.",
-    "What technologies does it use?",
     "What are its objectives?",
+    "What is its architecture?",
+    "What is its development status?",
+    "What technologies does it use?",
     "What is its favourite football club?"
 ]
+
 
 for question in questions:
 
