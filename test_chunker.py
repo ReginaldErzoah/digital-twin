@@ -15,5 +15,9 @@ for index, chunk in enumerate(chunks, start=1):
     print(f"CHUNK {index}")
     print("=" * 70)
 
-    print(f"Word count: {len(chunk.split())}")
-    print(chunk[:500])
+    print(f"Heading: {chunk['heading']}")
+    print(f"Parent: {chunk['parent_heading']}")
+    print(f"Word count: {len(chunk['content'].split())}")
+
+    print("\nContent:")
+    print(chunk["content"][:500])
