@@ -32,3 +32,52 @@ decision = select_next_action(evaluation)
 
 print("\nNEXT ACTION:")
 print(decision)
+
+
+
+# Simulate an unsuccessful retrieval
+failed_evaluation = {
+    "sufficient": False,
+    "relevant_results": [],
+    "reason": "No sufficiently relevant knowledge was retrieved."
+}
+
+retry_decision = select_next_action(
+    failed_evaluation,
+    attempt=1,
+    max_attempts=2,
+    has_topic=True
+)
+
+print("\nRETRY DECISION:")
+print(retry_decision)
+
+
+# Simulate unsuccessful first retrieval
+failed_evaluation = {
+    "sufficient": False,
+    "relevant_results": [],
+    "reason": "No sufficiently relevant knowledge was retrieved."
+}
+
+# First attempt: should retry
+first_decision = select_next_action(
+    failed_evaluation,
+    attempt=1,
+    max_attempts=2,
+    has_topic=True
+)
+
+print("\nFIRST ATTEMPT:")
+print(first_decision)
+
+# Second attempt: should reject
+second_decision = select_next_action(
+    failed_evaluation,
+    attempt=2,
+    max_attempts=2,
+    has_topic=True
+)
+
+print("\nSECOND ATTEMPT:")
+print(second_decision)
