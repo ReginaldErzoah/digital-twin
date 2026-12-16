@@ -1,14 +1,9 @@
 import math
 
+
 def calculate_tf(words):
     """
     Calculate term frequency for each word.
-
-    Args:
-        words (list): A list of words from a text chunk.
-
-    Returns:
-        dict: Each word and its term frequency.
     """
 
     word_count = len(words)
@@ -35,12 +30,6 @@ def calculate_tf(words):
 def calculate_idf(chunks):
     """
     Calculate inverse document frequency for all unique words.
-
-    Args:
-        chunks (list): A list of text chunks.
-
-    Returns:
-        dict: Each unique word and its IDF score.
     """
 
     total_chunks = len(chunks)
@@ -67,3 +56,29 @@ def calculate_idf(chunks):
         ) + 1
 
     return idf_scores
+
+
+def calculate_tfidf(chunks):
+    """
+    Calculate TF-IDF scores for every word in every chunk.
+    """
+
+    idf_scores = calculate_idf(chunks)
+
+    tfidf_vectors = []
+
+    for chunk in chunks:
+        words = chunk.split()
+
+        tf_scores = calculate_tf(words)
+
+        chunk_vector = {}
+
+        for word, tf_score in tf_scores.items():
+            idf_score = idf_scores[word]
+
+            chunk_vector[word] = tf_score * idf_score
+
+        tfidf_vectors.append(chunk_vector)
+
+    return tfidf_vectors
