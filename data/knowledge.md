@@ -38,7 +38,7 @@ Reginald currently works full-time as a Data Analyst. His responsibilities inclu
 
 ## 4. Skills
 
-Reginald's technical and professional skills span programming, data analytics, data engineering, DataOps, machine learning, MLOps,etc.
+Reginald's technical and professional skills span programming, data analytics, data engineering, DataOps, machine learning, MLOps.
 
 ### 4.1 Programming and Software Engineering
 
