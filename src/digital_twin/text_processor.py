@@ -1,18 +1,36 @@
+import re
+
+
+STOP_WORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "been",
+    "but", "by", "can", "do", "does", "for", "from",
+    "had", "has", "have", "he", "her", "his", "how",
+    "i", "if", "in", "into", "is", "it", "its", "me",
+    "my", "of", "on", "or", "our", "she", "that",
+    "the", "their", "them", "there", "they", "this",
+    "to", "was", "we", "were", "what", "when", "where",
+    "which", "who", "why", "will", "with", "you", "your",
+    "tell"
+}
+
+
 def preprocess_text(text):
     """
-    Clean and standardize text for information retrieval.
+    Normalize text for information retrieval.
 
-    Args:
-        text (str): Original document text.
-
-    Returns:
-        str: Cleaned and standardized text.
+    Removes punctuation, converts text to lowercase,
+    and removes common stop words.
     """
 
     text = text.lower()
 
-    words = text.split()
+    words = re.findall(r"\b[a-z0-9]+\b", text)
 
-    cleaned_text = " ".join(words)
+    meaningful_words = []
 
-    return cleaned_text
+    for word in words:
+        if word not in STOP_WORDS:
+            meaningful_words.append(word)
+
+    return " ".join(meaningful_words)
+
