@@ -44,3 +44,47 @@ def select_action(question):
         "intent": intent,
         "reason": "No suitable action was identified."
     }
+
+
+
+def evaluate_results(results, relevance_threshold=0.25):
+    """
+    Evaluate whether retrieved knowledge is sufficiently relevant.
+    """
+
+    relevant_results = []
+
+    for result in results:
+
+        if result["score"] >= relevance_threshold:
+            relevant_results.append(result)
+
+    if relevant_results:
+        return {
+            "sufficient": True,
+            "relevant_results": relevant_results,
+            "reason": "Relevant knowledge was retrieved."
+        }
+
+    return {
+        "sufficient": False,
+        "relevant_results": [],
+        "reason": "No sufficiently relevant knowledge was retrieved."
+    }
+
+
+def select_next_action(evaluation):
+    """
+    Decide what the agent should do after evaluating retrieval.
+    """
+
+    if evaluation["sufficient"]:
+        return {
+            "action": "respond",
+            "reason": "The retrieved information passed evaluation."
+        }
+
+    return {
+        "action": "reject",
+        "reason": "The retrieved information was insufficient."
+    }

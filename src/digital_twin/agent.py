@@ -1,22 +1,27 @@
 import re
 
+from digital_twin.decision_engine import (
+    select_action,
+    evaluate_results,
+    select_next_action
+)
+
 from digital_twin.retriever import retrieve_documents
+
 from digital_twin.conversation import (
     create_conversation,
     add_message,
     set_current_topic,
     resolve_follow_up
 )
+
 from digital_twin.response_generator import generate_response
-
-
-RELEVANCE_THRESHOLD = 0.25
 
 
 def process_question(question, knowledge_index, conversation=None):
     """
-    Coordinate conversation management, knowledge retrieval,
-    and question-focused response generation.
+    Coordinate the agent's decision-making,
+    retrieval, evaluation, and response generation.
     """
 
     # Step 1: Validate the question
@@ -26,70 +31,84 @@ def process_question(question, knowledge_index, conversation=None):
     if not question.strip():
         return "Please enter a question."
 
-    # Step 2: Create conversation state if necessary
+    # Step 2: Initialize conversation state
     if conversation is None:
         conversation = create_conversation()
 
-    # Step 3: Store the original question
-    add_message(
-        conversation,
-        "user",
-        question
-    )
+    add_message(conversation, "user", question)
 
-    # Preserve the previous topic
-    previous_topic = conversation["current_topic"]
+    # Step 3: Select the initial action
+    decision = select_action(question)
 
-    # Step 4: Resolve follow-up references
-    resolved_question = resolve_follow_up(
-        question,
-        conversation
-    )
-
-    # Step 5: Retrieve relevant knowledge
-    results = retrieve_documents(
-        resolved_question,
-        knowledge_index,
-        top_k=5
-    )
-
-    # Step 6: Filter results by relevance
-    relevant_results = []
-
-    for result in results:
-
-        if result["score"] >= RELEVANCE_THRESHOLD:
-            relevant_results.append(result)
-
-    # Step 7: Handle questions without relevant results
-    if not relevant_results:
+    # Step 4: Handle unsupported questions
+    if decision["action"] == "reject":
 
         response = (
             "I don't have enough information "
             "to answer that question."
         )
 
-        add_message(
-            conversation,
-            "assistant",
-            response
-        )
+        add_message(conversation, "assistant", response)
 
         return response
 
-    # Step 8: Generate a question-focused response
-    response = generate_response(
+    # Step 5: Resolve follow-up references
+    resolved_question = resolve_follow_up(
         question,
-        relevant_results
+        conversation
     )
 
-    # Step 9: Update the current topic
-    # Only update it when a meaningful answer was generated.
-    if not response.startswith("I don't have enough"):
+    # Step 6: Execute the selected action
+    if decision["action"] == "retrieve_knowledge":
 
-        current_topic = relevant_results[0]["heading"]
+        results = retrieve_documents(
+            resolved_question,
+            knowledge_index,
+            top_k=5
+        )
 
-        # Remove section numbering
+    else:
+        results = []
+
+    # Step 7: Evaluate the retrieval results
+    evaluation = evaluate_results(results)
+
+    # Step 8: Select the next action
+    next_decision = select_next_action(evaluation)
+
+    # Step 9: Execute the next action
+    if next_decision["action"] == "respond":
+
+        response = generate_response(
+            question,
+            evaluation["relevant_results"]
+        )
+
+        # Do not return unsupported or empty answers
+        if not response:
+            response = (
+                "I don't have enough information "
+                "to answer that question."
+            )
+
+    else:
+
+        response = (
+            "I don't have enough information "
+            "to answer that question."
+        )
+
+    # Step 10: Update the conversation topic
+    if (
+        next_decision["action"] == "respond"
+        and response != (
+            "I don't have enough information "
+            "to answer that question."
+        )
+    ):
+
+        current_topic = evaluation["relevant_results"][0]["heading"]
+
         current_topic = re.sub(
             r"^\d+(?:\.\d+)*\s*",
             "",
@@ -101,7 +120,7 @@ def process_question(question, knowledge_index, conversation=None):
             current_topic
         )
 
-    # Step 10: Store the assistant response
+    # Step 11: Store the assistant response
     add_message(
         conversation,
         "assistant",
