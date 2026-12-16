@@ -270,3 +270,18 @@ Ultimately, his ambition is to become a highly skilled builder of intelligent da
 
 
 ## 8. Contact Information
+
+I am open to colaborations and conversations on how to we can build better data solutions.
+
+### Professional Links
+
+- **GitHub:** https://github.com/ReginaldErzoah
+- **Portfolio:** https://reginalderzoah.github.io
+
+### Professional Networking
+
+- **LinkedIn:** https://www.linkedin.com/in/reginald-erzoah
+
+### Contact
+
+- **Email:** reginalderzoah10@gmail.com
