@@ -245,10 +245,28 @@ These learning experiences complement his academic background and support his co
 
 - **Ishango Data & AI Industry Readiness Programme** : Currently participating in a 10-week remote programme focused on practical Data and AI engineering skills, including FastAPI, Docker, CI/CD, Streamlit, Gradio, Dagster, and MLflow.
 
+
 ## 7. Professional Interests and Goals
 
+Reginald is passionate about building intelligent data systems that transform raw data into reliable, actionable, and valuable information.
 
+His professional interests span Data Engineering, DataOps, MLOps, Machine Learning, Business Intelligence, and the broader application of technology to solve complex real-world problems.
 
+His long-term goal is to become an exceptional builder of intelligent data systems, developing the technical expertise to design, build, deploy, and maintain reliable data and machine learning infrastructure.
+
+His key areas of focus include:
+
+- **Data Engineering:** Developing expertise in building robust data pipelines, scalable data infrastructure, data integration systems, and reliable data architectures.
+- **DataOps:** Building automated, observable, and trustworthy data systems with strong emphasis on data quality, reliability, governance, and reproducibility.
+- **MLOps:** Developing the ability to build, deploy, monitor, and maintain reproducible machine learning systems in production environments.
+- **Machine Learning:** Applying statistical learning and predictive modelling techniques to solve practical business and commercial problems.
+- **Intelligent Data Systems:** Exploring how data engineering, DataOps, and machine learning can work together to create systems that do more than process data; systems that make data trustworthy, useful, and actionable.
+
+Reginald is particularly interested in solving complex and expensive problems for businesses and organizations through well-engineered data and AI systems.
+
+He also values open-source software, continuous learning, technical research, and knowledge sharing. He aims to contribute to the technology community by building useful tools, documenting his learning, mentoring others, and making technical knowledge more accessible.
+
+Ultimately, his ambition is to become a highly skilled builder of intelligent data ystsems capable of taking complex data problems from initial design through engineering, deployment, and ongoing operation.
 
 
 ## 8. Contact Information
