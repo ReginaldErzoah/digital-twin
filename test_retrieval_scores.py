@@ -1,21 +1,15 @@
-
 from digital_twin.knowledge_index import build_knowledge_index
 from digital_twin.retriever import retrieve_documents
 
 
-# Build the knowledge index
 knowledge_index = build_knowledge_index("data/knowledge.md")
 
-
-# Questions to evaluate
 questions = [
     "Tell me about Asaase Sense.",
     "What are Reginald's technical skills?",
     "What is his favourite football club?"
 ]
 
-
-# Retrieve and display the top five results
 for question in questions:
 
     print("\n" + "=" * 70)
@@ -34,6 +28,10 @@ for question in questions:
 
     for index, result in enumerate(results, start=1):
 
-        print(f"\nResult {index}")
-        print(f"Similarity Score: {result['score']:.4f}")
-        print(f"Retrieved Chunk:\n{result['chunk'][:300]}...")
+        print(f"\nRESULT {index}")
+        print(f"Final Score: {result['score']:.4f}")
+        print(f"Content Score: {result['content_score']:.4f}")
+        print(f"Heading Score: {result['heading_score']:.4f}")
+        print(f"Heading: {result['heading']}")
+        print(f"Parent: {result['parent_heading']}")
+        print(f"Content: {result['chunk'][:300]}...")
