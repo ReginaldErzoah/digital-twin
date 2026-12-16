@@ -1,40 +1,45 @@
 
 from digital_twin.text_processor import preprocess_text
-from digital_twin.tfidf import calculate_tfidf
+from digital_twin.tfidf import calculate_query_vector
 from digital_twin.similarity import calculate_cosine_similarity
 
 
-def retrieve_documents(query, chunks, top_k=3):
+def retrieve_documents(query, knowledge_index, top_k=3):
     """
-    Retrieve the most relevant chunks for a visitor's question.
+    Retrieve the most relevant knowledge chunks for a question.
 
     Args:
         query (str): Visitor's question.
-        chunks (list): List of knowledge chunks.
+        knowledge_index (dict): Prepared knowledge index.
         top_k (int): Maximum number of results to return.
 
     Returns:
-        list: Ranked chunks with their similarity scores.
+        list: Ranked chunks with similarity scores.
     """
 
-    if not query.strip() or not chunks:
+    if not query.strip():
+        return []
+
+    chunks = knowledge_index["chunks"]
+    vectors = knowledge_index["vectors"]
+    idf_scores = knowledge_index["idf_scores"]
+
+    if not chunks:
         return []
 
     # Preprocess the visitor's question
     processed_query = preprocess_text(query)
 
-    # Represent the question as a TF-IDF vector
-    query_vector = calculate_tfidf(
-        [processed_query]
-    )[0]
+    # Calculate query vector using existing IDF scores
+    query_vector = calculate_query_vector(
+        processed_query,
+        idf_scores
+    )
 
-    # Calculate TF-IDF vectors for all knowledge chunks
-    chunk_vectors = calculate_tfidf(chunks)
-
-    # Compare the query against every knowledge chunk
+    # Compare the query against stored chunk vectors
     results = []
 
-    for index, chunk_vector in enumerate(chunk_vectors):
+    for index, chunk_vector in enumerate(vectors):
 
         similarity = calculate_cosine_similarity(
             query_vector,
@@ -52,5 +57,5 @@ def retrieve_documents(query, chunks, top_k=3):
         reverse=True
     )
 
-    # Return only the top results
+    # Return the top results
     return results[:top_k]
