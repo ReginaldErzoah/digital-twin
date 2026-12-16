@@ -18,13 +18,6 @@ Reginald holds a Bachelor's degree in Geological Engineering from the Kwame Nkru
 
 Although he does not currently practise as a Geological Engineer, his academic background has equipped him with transferable skills, particularly problem-solving, analytical thinking, and critical thinking. He applies these skills in his work as a data professional.
 
-In addition to his university degree, Reginald has earned several professional certifications and specializations in technology and business analytics, including:
-
-- **Data Management Professional Certificate** - IBM.
-- **Product Analytics Micro-Certification** - Product School.
-- **Strategic Business Analytics Specialization** - ESSEC Business School.
-- **Machine Learning Specialization** - DeepLearning.AI.
-
 ## 3. Professional Experience
 
 Reginald currently works full-time as a Data Analyst. His responsibilities include:
@@ -237,6 +230,25 @@ pip install dift-cli
 
 ## 6. Learning and Certifications
 
+Reginald has pursued professional learning and certifications across data management, product analytics, business analytics, and machine learning.
+
+His professional certifications and specializations include:
+
+- **Data Management Professional Certificate** - IBM.
+- **Product Analytics Micro-Certification** - Product School.
+- **Strategic Business Analytics Specialization** - ESSEC Business School.
+- **Machine Learning Specialization** - DeepLearning.AI.
+
+These learning experiences complement his academic background and support his continued development as a data professional.
+
+### Professional Training and Development
+
+- **Ishango Data & AI Industry Readiness Programme** : Currently participating in a 10-week remote programme focused on practical Data and AI engineering skills, including FastAPI, Docker, CI/CD, Streamlit, Gradio, Dagster, and MLflow.
+
 ## 7. Professional Interests and Goals
+
+
+
+
 
 ## 8. Contact Information
