@@ -36,7 +36,7 @@ Reginald currently works full-time as a Data Analyst. His responsibilities inclu
 - Contributing to project documentation and stakeholder communication.
 - Continuously learning and applying new analytical techniques and tools to generate meaningful business insights.
 
-## 4. Skills
+## 4. Technical and Professional Skills
 
 Reginald's technical and professional skills span programming, data analytics, data engineering, DataOps, machine learning, MLOps.
 
