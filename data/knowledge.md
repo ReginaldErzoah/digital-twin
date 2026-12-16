@@ -36,7 +36,97 @@ Reginald currently works full-time as a Data Analyst. His responsibilities inclu
 - Contributing to project documentation and stakeholder communication.
 - Continuously learning and applying new analytical techniques and tools to generate meaningful business insights.
 
-## 4. Technical Skills
+## 4. Skills
+
+Reginald's technical and professional skills span programming, data analytics, data engineering, DataOps, machine learning, MLOps,etc.
+
+### 4.1 Programming and Software Engineering
+
+- **Programming Languages:** Python and SQL.
+- **Python Development:** Object-oriented programming, functional programming concepts, functions, decorators, classes, inheritance, composition, dataclasses, exception handling, file handling, modules, packages, and working with APIs.
+- **Python Libraries:** Pandas, NumPy, Scikit-learn, Matplotlib, Seaborn, and Joblib.
+- **API Development:** FastAPI, RESTful APIs, HTTP, JSON, Pydantic, request validation, response models, and API documentation.
+- **Software Engineering Practices:** Clean code, modular design, separation of concerns, debugging, testing, and project documentation.
+- **Development Tools:** VS Code, Git, GitHub, and uv for Python environment and dependency management.
+
+### 4.2 Data Analytics and Business Intelligence
+
+- Data cleaning, transformation, exploration, analysis, and visualization.
+- Exploratory Data Analysis (EDA).
+- Statistical analysis and analytical problem-solving.
+- KPI development, tracking, and performance reporting.
+- Business intelligence and dashboard development.
+- Data storytelling and communicating insights to stakeholders.
+- **Tools:** Power BI, DAX, Excel, Google Sheets, Pandas, Streamlit, Matplotlib, and Seaborn.
+
+### 4.3 Data Engineering and DataOps
+
+- Data ingestion, extraction, transformation, and loading (ETL/ELT).
+- Data pipeline design and development.
+- Database design, data modelling, and data warehousing.
+- Data quality assessment, validation, profiling, and anomaly detection.
+- Data governance and data reliability.
+- Pipeline orchestration, monitoring, logging, retries, and failure handling.
+- Working with structured and semi-structured data.
+- **Tools and Technologies:** SQL, PostgreSQL, dbt, Dagster (foundational exposure), Prefect, Python, and Polars.
+- **Storage and Data Infrastructure:** Supabase, MinIO, Cloudflare R2, and foundational Google Cloud Platform knowledge.
+
+### 4.4 Machine Learning and Data Science
+
+- End-to-end machine learning workflows.
+- Feature engineering and data preprocessing.
+- Predictive modelling and model evaluation.
+- Supervised and unsupervised learning.
+- **Algorithms:** Linear Regression, Logistic Regression, Decision Trees, Random Forest, XGBoost, and K-Means clustering.
+- Time-series forecasting using ARIMA and Prophet.
+- Imbalanced learning and model evaluation.
+- Threshold tuning and A/B testing.
+- Model explainability using SHAP.
+- Statistical analysis and performance evaluation.
+- **Tools:** Scikit-learn, Pandas, NumPy, Matplotlib, Seaborn, and Joblib.
+
+### 4.5 MLOps and Model Deployment
+
+- Reproducible machine learning workflows and pipelines.
+- Model deployment and versioning.
+- Model evaluation and lifecycle management.
+- Docker containerization.
+- CI/CD workflows and automated testing.
+- API-based model serving using FastAPI.
+- Cloud deployment and object storage workflows.
+- Foundational knowledge of MLflow, model monitoring, and experiment tracking.
+- **Infrastructure and Cloud Technologies:** Docker, Google Cloud Platform, MinIO, Cloudflare R2, and Terraform (foundational).
+
+### 4.6 Cloud, DevOps, and Infrastructure
+
+- Docker images, containers, and containerized application deployment.
+- Git collaboration, branching, and version control.
+- GitHub Actions and CI/CD automation.
+- Application deployment using Google Cloud Run.
+- Cloud storage workflows using MinIO and Cloudflare R2.
+- Foundational infrastructure-as-code knowledge using Terraform.
+- Configuration management, environment variables, and secrets handling.
+- Foundational knowledge of distributed computing and cloud engineering.
+
+### 4.7 Application Development and User Interfaces
+
+- Building interactive data applications and dashboards using Streamlit.
+- Developing chat interfaces and prototypes using Gradio.
+- Building backend services and REST APIs using FastAPI.
+- Integrating APIs with data applications.
+- Separating backend logic from frontend presentation.
+
+### 4.8 Professional Skills
+
+- Analytical and critical thinking.
+- Problem-solving and research.
+- Stakeholder communication.
+- Cross-functional collaboration.
+- Data storytelling and presentation.
+- Technical documentation.
+- Knowledge sharing, teaching, and mentoring.
+- Project collaboration and teamwork.
+- Continuous learning and adaptability.
 
 ## 5. Projects
 
