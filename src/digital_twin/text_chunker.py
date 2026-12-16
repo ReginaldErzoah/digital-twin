@@ -1,22 +1,79 @@
-def chunk_text(text, chunk_size=100):
+import re
+
+
+def chunk_text(text, chunk_size=150):
     """
-    Divide text into smaller chunks based on word count.
+    Split a Markdown document into chunks using headings
+    as natural boundaries.
 
-    Args:
-        text (str): Text to divide.
-        chunk_size (int): Maximum number of words per chunk.
-
-    Returns:
-        list: A list of text chunks.
+    Large sections are further divided by word count.
+    Original text and formatting are preserved.
     """
 
-    words = text.split()
+    if chunk_size <= 0:
+        raise ValueError("chunk_size must be greater than zero.")
 
+    lines = text.splitlines()
+
+    sections = []
+    current_section = []
+
+    for line in lines:
+
+        # Detect Markdown headings
+        is_heading = re.match(r"^#{1,6}\s+", line)
+
+        if is_heading and current_section:
+
+            section_text = "\n".join(current_section).strip()
+
+            if section_text:
+                sections.append(section_text)
+
+            current_section = []
+
+        current_section.append(line)
+
+    # Save the final section
+    if current_section:
+
+        section_text = "\n".join(current_section).strip()
+
+        if section_text:
+            sections.append(section_text)
+
+    # Split oversized sections
     chunks = []
 
-    for i in range(0, len(words), chunk_size):
-        chunk = words[i:i + chunk_size]
+    for section in sections:
 
-        chunks.append(" ".join(chunk))
+        words = section.split()
+
+        if len(words) <= chunk_size:
+            chunks.append(section)
+            continue
+
+        # Preserve the section heading in each sub-chunk
+        heading_match = re.match(r"^(#{1,6}\s+.*)", section)
+
+        if heading_match:
+            heading = heading_match.group(1)
+            content = section[len(heading):].strip()
+        else:
+            heading = ""
+            content = section
+
+        content_words = content.split()
+
+        for i in range(0, len(content_words), chunk_size):
+
+            part = content_words[i:i + chunk_size]
+
+            chunk = " ".join(part)
+
+            if heading:
+                chunk = heading + "\n" + chunk
+
+            chunks.append(chunk)
 
     return chunks
