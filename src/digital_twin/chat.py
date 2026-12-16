@@ -8,13 +8,21 @@ from digital_twin.knowledge_index import build_knowledge_index
 KNOWLEDGE_FILE = "data/knowledge.md"
 
 
-# Build the knowledge index once when the application starts.
-knowledge_index = build_knowledge_index(KNOWLEDGE_FILE)
-
-
-def respond(message, history, conversation):
+def load_knowledge():
     """
-    Process a user's message and return the agent's response.
+    Build the knowledge index when the application starts.
+    """
+
+    return build_knowledge_index(KNOWLEDGE_FILE)
+
+
+# Build the knowledge index once.
+knowledge_index = load_knowledge()
+
+
+def chat(message, history, conversation):
+    """
+    Process a user message and update the chat.
     """
 
     if conversation is None:
@@ -26,11 +34,55 @@ def respond(message, history, conversation):
         conversation
     )
 
-    return response, conversation
+    updated_history = history + [
+        {"role": "user", "content": message},
+        {"role": "assistant", "content": response}
+    ]
+
+    return "", updated_history, conversation
 
 
-def chat(message, history, request: gr.Request):
+def create_app():
     """
-    Gradio chat callback.
+    Create and configure the Gradio application.
     """
-    ...
+
+    with gr.Blocks(title="Reginald's Digital Twin") as app:
+
+        gr.Markdown(
+            """
+            # Reginald's Digital Twin
+
+            Ask questions about my professional background,
+            technical skills, projects, and experience.
+            """
+        )
+
+        chatbot = gr.Chatbot(
+            label="Digital Twin"
+        )
+
+        conversation_state = gr.State(
+            value=create_conversation
+        )
+
+        message = gr.Textbox(
+            placeholder="Ask me something...",
+            label="Your message"
+        )
+
+        message.submit(
+            fn=chat,
+            inputs=[
+                message,
+                chatbot,
+                conversation_state
+            ],
+            outputs=[
+                message,
+                chatbot,
+                conversation_state
+            ]
+        )
+
+    return app
