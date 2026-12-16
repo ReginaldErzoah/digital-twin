@@ -1,4 +1,3 @@
-
 from digital_twin.document_loader import load_document
 from digital_twin.text_processor import preprocess_text
 from digital_twin.text_chunker import chunk_text
@@ -7,27 +6,35 @@ from digital_twin.tfidf import calculate_idf, calculate_tfidf
 
 def build_knowledge_index(file_path, chunk_size=100):
     """
-    Load, process and index a knowledge document.
+    Load, chunk and index a knowledge document.
+
+    Original chunks are preserved for responses.
+    Processed chunks are used for retrieval.
     """
 
-    # Load original document
+    # Load the original document
     document = load_document(file_path)
 
-    # Create a normalized version for retrieval
-    processed_document = preprocess_text(document)
+    # Split the original document into chunks
+    original_chunks = chunk_text(document, chunk_size)
 
-    # Divide document into chunks
-    chunks = chunk_text(processed_document, chunk_size)
+    # Normalize each chunk for retrieval
+    processed_chunks = []
 
-    # Calculate IDF across the complete knowledge base
-    idf_scores = calculate_idf(chunks)
+    for chunk in original_chunks:
+        processed_chunk = preprocess_text(chunk)
+        processed_chunks.append(processed_chunk)
 
-    # Calculate TF-IDF vectors for all chunks
-    vectors = calculate_tfidf(chunks)
+    # Calculate word importance
+    idf_scores = calculate_idf(processed_chunks)
 
-    # Store everything in one index
+    # Build TF-IDF vectors
+    vectors = calculate_tfidf(processed_chunks)
+
+    # Store the knowledge index
     knowledge_index = {
-        "chunks": chunks,
+        "chunks": original_chunks,
+        "processed_chunks": processed_chunks,
         "vectors": vectors,
         "idf_scores": idf_scores
     }
