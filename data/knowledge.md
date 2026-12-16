@@ -130,9 +130,110 @@ Reginald's technical and professional skills span programming, data analytics, d
 
 ## 5. Projects
 
+Reginald works on data and software projects that explore data engineering, DataOps, data quality, environmental intelligence, and reliable data systems.
+
 ### 5.1 Asaase Sense
 
-### 5.2 UDAQE
+Asaase Sense is an environmental data intelligence platform designed to collect, organize, validate, and make environmental observations accessible for analysis and decision-making.
+
+Its objectives include:
+
+- Collecting environmental observations from accessible data sources.
+- Building a structured and reliable repository of environmental data.
+- Standardizing measurements, timestamps, and units.
+- Identifying missing, invalid, duplicate, and inconsistent records.
+- Preserving historical observations for analysis.
+- Making trusted environmental data accessible to applications, researchers, and decision-makers.
+
+**Planned architecture:**
+
+```text
+OpenAQ API
+    |
+    v
+Data ingestion
+    |
+    v
+Raw data storage
+    |
+    v
+Processing and data quality checks
+    |
+    v
+Structured database
+    |
+    v
+Asaase Sense API
+    |
+    v
+Dashboards and other applications
+```
+
+The OpenAQ API serves as an external data source. The planned Asaase Sense API will be a separate service that provides access to data collected, processed, and managed by the platform.
+
+Dashboards and other applications are intended to consume data through the Asaase Sense API rather than independently querying OpenAQ.
+
+**Development status:** Actively under development.
+
+### 5.2 UDAQE — Universal Data Quality Engine
+
+UDAQE (Universal Data Quality Engine) is an extensible, evidence-driven data quality assessment and validation platform.
+
+It is designed to ingest heterogeneous datasets, evaluate their quality using configurable assessment techniques, detect data issues and anomalies, generate explainable assessments, and support reproducible benchmarking of data quality assessment methods.
+
+UDAQE aims to provide a flexible foundation for understanding and evaluating data quality across different datasets and data sources.
+
+**Development status:** Actively under development.
+
+### 5.3 Aniwa
+
+Aniwa is an open-source universal dataset profiling and intelligence tool designed for developers, analysts, data engineers, researchers, and modern data teams.
+
+Aniwa helps users understand datasets through:
+
+- Schema profiling.
+- Data quality analysis.
+- Statistical summaries.
+- Intelligent insights.
+- Rich terminal reports.
+- Shareable reports.
+- Configurable profiling workflows.
+
+It supports common data formats, including CSV files, Excel spreadsheets, JSON datasets, and Parquet files.
+
+Aniwa aims to provide a fast and accessible way to inspect, understand, and assess the quality of datasets.
+
+**Availability:** Published and installable through PyPI.
+
+**Installation:**
+
+```bash
+pip install aniwa
+```
+
+### 5.4 Dift
+
+Dift is an open-source platform for dataset comparison, drift detection, and automated data trust validation.
+
+It helps data teams understand changes between datasets, why those changes matter, and whether newly received data meets their expectations for quality and reliability.
+
+Its capabilities include:
+
+- Local dataset comparison.
+- SQL database integration.
+- Analytical warehouse integration.
+- Data drift analysis.
+- Automation workflows.
+- Historical validation.
+- Reusable dataset comparison systems.
+
+**Availability:** Published and installable through PyPI.
+
+**Installation:**
+
+```bash
+pip install dift-cli
+```
 
 ## 6. Learning and Certifications
 
