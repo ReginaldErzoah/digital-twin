@@ -1,4 +1,3 @@
-
 def chunk_text(text, chunk_size=100):
     """
     Divide text into smaller chunks based on word count.

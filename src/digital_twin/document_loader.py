@@ -1,4 +1,3 @@
-
 def load_document(file_path):
     """
     Load a text document and return its contents.

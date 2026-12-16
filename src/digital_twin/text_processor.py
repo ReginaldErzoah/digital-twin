@@ -1,4 +1,3 @@
-
 def preprocess_text(text):
     """
     Clean and standardize text for information retrieval.
