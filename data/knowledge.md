@@ -14,7 +14,27 @@ At PyCon Ghana 2026, he also collaborated with his Sprint team to guide beginner
 
 ## 2. Education
 
+Reginald holds a Bachelor's degree in Geological Engineering from the Kwame Nkrumah University of Science and Technology (KNUST), Kumasi, Ghana.
+
+Although he does not currently practise as a Geological Engineer, his academic background has equipped him with transferable skills, particularly problem-solving, analytical thinking, and critical thinking. He applies these skills in his work as a data professional.
+
+In addition to his university degree, Reginald has earned several professional certifications and specializations in technology and business analytics, including:
+
+- **Data Management Professional Certificate** - IBM.
+- **Product Analytics Micro-Certification** - Product School.
+- **Strategic Business Analytics Specialization** - ESSEC Business School.
+- **Machine Learning Specialization** - DeepLearning.AI.
+
 ## 3. Professional Experience
+
+Currently a full-time data analyst with responsibilities including but not limited to the following:
+
+- Designing and implementation of data analytics projects whiles ensuring data accuracy.
+- Developing of analytics solutions to business problems and objectives.
+- Supporting the data team in the development of new analytics tools and processes. 
+- Supporting multiple project teams with data extraction, analysis, and visualization needs. 
+- Assisting in project documentation and stakeholder communication.
+- Continuously learning and applying new analytical techniques and tools to enhance business insights.
 
 ## 4. Technical Skills
 
