@@ -104,15 +104,15 @@ def check_intent_evidence(intent, result):
         ],
 
         "technologies": [
-            "technologies used",
-            "technology stack",
-            "tech stack",
-            "built with",
-            "built using",
-            "implemented with",
-            "implemented using",
-            "tools and technologies"
-        ]
+        "technologies used:",
+        "technology stack:",
+        "tech stack:",
+        "built with",
+        "built using",
+        "implemented with",
+        "implemented using",
+        "tools and technologies:"
+]
     }
 
     if intent == "overview":

@@ -119,6 +119,48 @@ def extract_status(results):
     return None
 
 
+
+
+def extract_technologies(results):
+    """
+    Extract technologies explicitly associated with a project.
+
+    Do not confuse general technical skills with
+    project-specific technology information.
+    """
+
+    technology_patterns = [
+        r"\*\*technologies used:\*\*\s*(.*?)(?=\n\s*\n|\Z)",
+        r"\*\*technology stack:\*\*\s*(.*?)(?=\n\s*\n|\Z)",
+        r"\*\*tech stack:\*\*\s*(.*?)(?=\n\s*\n|\Z)"
+    ]
+
+    for result in results:
+
+        content = result["chunk"]
+
+        for pattern in technology_patterns:
+
+            match = re.search(
+                pattern,
+                content,
+                flags=re.IGNORECASE | re.DOTALL
+            )
+
+            if match:
+                return (
+                    "Technologies documented for this project:\n\n"
+                    + match.group(1).strip()
+                )
+
+    return (
+        "I don't have a confirmed project-specific "
+        "technology stack documented yet. "
+        "I can distinguish this from the general "
+        "technical skills listed in my knowledge base."
+    )
+
+
 def generate_response(question, results):
     """
     Generate a question-focused response from retrieved knowledge.
@@ -136,7 +178,7 @@ def generate_response(question, results):
         response = extract_status(results)
 
     elif intent == "technologies":
-        response = None
+        response = extract_technologies(results)
 
     elif intent == "overview":
 
