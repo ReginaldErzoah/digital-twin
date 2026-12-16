@@ -82,3 +82,22 @@ def calculate_tfidf(chunks):
         tfidf_vectors.append(chunk_vector)
 
     return tfidf_vectors
+
+
+def calculate_query_vector(query, idf_scores):
+    """
+    Convert a visitor's question into a TF-IDF vector
+    using the knowledge base's existing IDF scores.
+    """
+
+    words = query.split()
+
+    tf_scores = calculate_tf(words)
+
+    query_vector = {}
+
+    for word, tf_score in tf_scores.items():
+        if word in idf_scores:
+            query_vector[word] = tf_score * idf_scores[word]
+
+    return query_vector
