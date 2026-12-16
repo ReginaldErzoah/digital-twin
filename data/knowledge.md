@@ -27,14 +27,14 @@ In addition to his university degree, Reginald has earned several professional c
 
 ## 3. Professional Experience
 
-Currently a full-time data analyst with responsibilities including but not limited to the following:
+Reginald currently works full-time as a Data Analyst. His responsibilities include:
 
-- Designing and implementation of data analytics projects whiles ensuring data accuracy.
-- Developing of analytics solutions to business problems and objectives.
-- Supporting the data team in the development of new analytics tools and processes. 
-- Supporting multiple project teams with data extraction, analysis, and visualization needs. 
-- Assisting in project documentation and stakeholder communication.
-- Continuously learning and applying new analytical techniques and tools to enhance business insights.
+- Designing and implementing data analytics projects while ensuring data accuracy and reliability.
+- Developing analytical solutions that address business problems and support organizational objectives.
+- Supporting the data team in developing new analytics tools, workflows, and processes.
+- Providing data extraction, analysis, and visualization support to multiple project teams.
+- Contributing to project documentation and stakeholder communication.
+- Continuously learning and applying new analytical techniques and tools to generate meaningful business insights.
 
 ## 4. Technical Skills
 
