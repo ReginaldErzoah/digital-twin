@@ -1,17 +1,13 @@
----
-title: Reginald 2.0
-emoji: 🤖
-colorFrom: blue
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.1
-app_file: app.py
-pinned: false
----
-
 # Reginald 2.0
 
 **A Personal AI Assistant Powered by Retrieval-Augmented Generation (RAG)**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white)](https://digital-twin-so2t.onrender.com/)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Gradio](https://img.shields.io/badge/Interface-Gradio-orange?logo=gradio&logoColor=white)](https://www.gradio.app/)
+[![License](https://img.shields.io/badge/License-See%20LICENSE-lightgrey)](LICENSE)
+
+**Live application:** https://digital-twin-so2t.onrender.com/
 
 Reginald 2.0 is a Retrieval-Augmented Generation (RAG) application that allows visitors to interact with a personal knowledge base through natural-language questions.
 
@@ -38,12 +34,13 @@ The project aims to:
 | Python 3.12+ | Core application development |
 | Google Gemini | Text embeddings and response generation |
 | ChromaDB | Vector storage and similarity search |
-| Gradio | Interactive chatbot interface |
-| python-dotenv | Environment variable management |
+| Gradio 6.33.1 | Interactive chatbot interface |
+| python-dotenv | Local environment variable management |
 | uv | Dependency and environment management |
 | Pytest | Automated testing |
 | Ruff | Code quality and linting |
-| Hugging Face Spaces | Application hosting |
+| Render | Cloud application hosting |
+| Git and GitHub | Version control and source code hosting |
 
 ## 3. System Architecture
 
@@ -134,7 +131,7 @@ flowchart TB
 ```text
 digital-twin/
 │
-├── app.py                    # Hugging Face Spaces entry point
+├── app.py                    # Application and deployment entry point
 │
 ├── data/
 │   └── knowledge.md          # Personal knowledge base
@@ -142,37 +139,35 @@ digital-twin/
 ├── src/
 │   └── digital_twin/
 │       ├── __init__.py
-│       ├── app.py            # Internal application entry point
-│       ├── chat.py           # Gradio interface and chat handling
-│       ├── document_loader.py
-│       ├── chunker.py
-│       ├── embeddings.py
-│       ├── vector_store.py
-│       ├── retriever.py
-│       ├── generator.py
-│       └── rag_pipeline.py
+│       ├── chat.py            # Gradio interface and chat handling
+│       ├── document_loader.py # Document loading
+│       ├── chunker.py         # Text chunking
+│       ├── embeddings.py      # Gemini embedding integration
+│       ├── vector_store.py    # ChromaDB operations
+│       ├── retriever.py       # Semantic retrieval
+│       ├── generator.py       # Gemini response generation
+│       └── rag_pipeline.py    # RAG orchestration
 │
 ├── tests/                    # Automated tests
 │
-├── chroma_db/                # Generated vector database
+├── chroma_db/                # Generated vector database (runtime)
 │
-├── .env                      # Local API credentials
+├── .env                      # Local API credentials (not committed)
 ├── .gitignore
 ├── .python-version
 ├── pyproject.toml
-├── requirements.txt          # Hugging Face dependencies
+├── requirements.txt          # Deployment dependencies
 ├── uv.lock
 └── README.md
 ```
 
-**Why are there two `app.py` files?**
+The root-level `app.py` serves as the application's entry point.
 
-They have different responsibilities:
+It initializes the knowledge base and launches the Gradio interface imported from `digital_twin.chat`.
 
-- The root-level `app.py` prepares the knowledge base and launches the application in Hugging Face Spaces.
-- `src/digital_twin/app.py` provides the internal application entry point by importing and launching the Gradio interface.
+The application logic remains organized inside the `digital_twin` package, keeping deployment initialization separate from the individual RAG components.
 
-This separation keeps deployment-specific initialization outside the core application package.
+The `chroma_db/` directory is generated at runtime and is excluded from version control.
 
 ## 6. Request Lifecycle
 
@@ -212,7 +207,7 @@ If no relevant information is retrieved, the application returns:
 
 > I don't have enough information to answer that question.
 
-The application also handles temporary AI service errors through the chat handler.
+The application also handles AI service errors through the chat handler.
 
 ## 7. Key Technical Decisions and Rationale
 
@@ -234,6 +229,7 @@ The application also handles temporary AI service errors through the chat handle
 | Use environment variables for credentials | Prevents API keys from being hardcoded into application files. |
 | Use uv | Provides fast and reproducible Python dependency management. |
 | Use Pytest and Ruff | Supports automated verification and consistent code quality. |
+| Use Render | Provides a straightforward way to deploy the Python application as a publicly accessible web service. |
 
 ## 8. Design Principles
 
@@ -294,14 +290,6 @@ Never commit your actual API key.
 ### Run the Application
 
 ```bash
-uv run python -m digital_twin.app
-```
-
-This launches the internal Gradio application.
-
-Alternatively, run the deployment entry point locally:
-
-```bash
 uv run python app.py
 ```
 
@@ -331,65 +319,77 @@ uv run ruff check src tests app.py --fix
 
 **Note:** Tests that make live Gemini API requests may consume API quota. Mock external API calls when testing application logic wherever possible.
 
-## 11. Deployment
+## 11. Deployment on Render
 
-Reginald 2.0 is designed for deployment using [Hugging Face Spaces](https://huggingface.co/spaces).
+Reginald 2.0 is deployed as a Python web service on [Render](https://render.com/).
 
-The application uses the Gradio SDK.
+**Live application:** https://digital-twin-so2t.onrender.com/
 
 ### Deployment Configuration
 
-The root-level `app.py` is the deployment entry point.
+The Render service uses the following configuration:
 
-The repository README contains the Hugging Face Space metadata specifying:
+| Setting | Value |
+|---|---|
+| Service type | Web Service |
+| Language | Python 3 |
+| Branch | `main` |
+| Root directory | Repository root |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `python app.py` |
+| Instance type | Free |
 
-- Space title.
-- Gradio SDK.
-- Gradio SDK version.
-- Application entry-point filename.
+### Environment Variables
 
-### Dependencies
+The Gemini API key is configured through the Render dashboard.
 
-Hugging Face installs additional dependencies from `requirements.txt`.
+Navigate to:
 
-Gradio is supplied by the Gradio Space environment.
+**Render Dashboard → Your Web Service → Environment**
 
-### API Secrets
-
-The Gemini API key must be configured in:
-
-**Space Settings → Variables and secrets → New secret**
-
-Use:
+Add:
 
 ```text
-Name: GEMINI_API_KEY
+Key: GEMINI_API_KEY
 Value: Your Gemini API key
 ```
 
-Do not include `.env` or API credentials in the public repository.
+The API key must never be committed to the public repository.
 
-### Knowledge Base Initialization
+### Application Startup
 
-On startup, the application checks whether the ChromaDB collection contains records.
+When Render starts the service:
 
-- If the collection is empty, it loads the Markdown knowledge base, generates embeddings, and indexes the content.
-- If records already exist, it reuses the existing collection.
+1. It installs the dependencies specified in `requirements.txt`.
+2. It executes the root-level `app.py`.
+3. The application loads the environment configuration.
+4. It checks whether the ChromaDB collection contains records.
+5. If the collection is empty, it loads the knowledge document, generates embeddings, and indexes the content.
+6. If records already exist, it reuses the existing collection.
+7. Gradio launches using the port supplied by Render.
 
-The Space's local filesystem should not be treated as permanent storage. If the container is recreated and the vector database is lost, the application can rebuild it from `knowledge.md`.
+### Hosting Considerations
 
-**Hosting note:** Hugging Face hardware availability and free-tier eligibility depend on account and Space requirements. The application does not require GPU computation for its current Gemini API and ChromaDB workflow.
+The application currently uses Render's free web service.
+
+Free instances may spin down after periods of inactivity, so the first request after inactivity can take longer while the service starts.
+
+The local filesystem of a free instance is ephemeral. This means the generated ChromaDB index should not be treated as permanent storage.
+
+If the service restarts and the vector database is lost, the application can rebuild the index from `data/knowledge.md`. This requires Gemini API access and may consume embedding quota.
+
+For production use, persistent storage or an externally managed vector database would be worth considering.
 
 ## 12. Security and Privacy Considerations
 
 The knowledge base contains personal and professional information.
 
-Before making the Space public:
+Before making the application publicly accessible:
 
 - Review `data/knowledge.md` and remove information that should not be publicly accessible.
 - Do not include passwords, API keys, or private credentials.
 - Keep `.env` out of source control.
-- Configure API credentials using Hugging Face Secrets.
+- Configure API credentials using Render environment variables.
 - Be aware that visitors can ask questions about information contained in the public knowledge base.
 - Apply appropriate API usage limits and monitor Gemini consumption.
 
@@ -405,6 +405,7 @@ The current implementation has several limitations:
 - The current knowledge ingestion process indexes the knowledge base when the collection is empty; it does not automatically detect and update every change to an existing index.
 - ChromaDB persistence on hosted infrastructure depends on the hosting environment's storage lifecycle.
 - The application does not currently provide an administrative interface for editing or managing the knowledge base.
+- Render's free service may experience cold starts after inactivity.
 
 ## 14. Future Improvements
 
@@ -418,6 +419,7 @@ Potential areas for further development include:
 - Usage monitoring and request limits.
 - Automated deployment and continuous integration.
 - Evaluation of response faithfulness and retrieval quality.
+- Persistent vector storage for more reliable hosted deployments.
 
 ## 15. Learning Outcomes
 
@@ -432,6 +434,7 @@ This project provides practical experience with:
 - API integration and environment configuration.
 - Automated testing and code quality.
 - Deployment of AI applications.
+- Cloud application hosting.
 
 ## 16. License
 
@@ -439,4 +442,4 @@ This project is distributed under the license included in the repository.
 
 ---
 
-**Reginald 2.0 - A personal knowledge assistant built with Python, Gemini, ChromaDB, and Gradio.**
+**Reginald 2.0 — A personal knowledge assistant built with Python, Gemini, ChromaDB, and Gradio.**
