@@ -1,4 +1,3 @@
-
 import os
 import sys
 from pathlib import Path
@@ -56,10 +55,10 @@ def initialize_knowledge_base():
 
 initialize_knowledge_base()
 
-from digital_twin.app import demo
+from digital_twin.chat import demo
 
 if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
-        server_port=7861,
+        server_port=7860,
     )
