@@ -243,7 +243,7 @@ These learning experiences complement his academic background and support his co
 
 ### Professional Training and Development
 
-- **Ishango Data & AI Industry Readiness Programme** : Currently participating in a 10-week remote programme focused on practical Data and AI engineering skills, including FastAPI, Docker, CI/CD, Streamlit, Gradio, Dagster, and MLflow.
+- **Ishango Data & AI Industry Readiness Programme** : Currently participating in a 10-week remote programme focused on practical Data and AI engineering skills, including FastAPI, Docker, CI/CD, Streamlit, Gradio, Prefect, and MLflow.
 
 
 ## 7. Professional Interests and Goals
