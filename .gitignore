@@ -1,7 +1,11 @@
 # Virtual environment
 .venv/
 
-# Python cache
+# Environment variables and secrets
+.env
+.env.*
+
+# Python
 __pycache__/
 *.py[cod]
 
@@ -11,13 +15,8 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Environment variables and secrets
-.env
-.env.*
-
-# Local generated data
-data/processed/
-data/vector_store/
+# Local vector database
+chroma_db/
 
 # Operating system
 .DS_Store

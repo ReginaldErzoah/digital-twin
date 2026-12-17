@@ -6,7 +6,10 @@ description = "A rule-based agentic digital twin built from scratch using Python
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "chromadb>=1.5.9",
+    "google-genai>=3.11.1",
     "gradio",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
