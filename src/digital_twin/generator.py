@@ -1,4 +1,3 @@
-
 from google.genai import types
 
 from digital_twin.embeddings import client
