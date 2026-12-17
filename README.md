@@ -439,7 +439,3 @@ This project provides practical experience with:
 ## 16. License
 
 This project is distributed under the license included in the repository.
-
----
-
-**Reginald 2.0 - A personal knowledge assistant built with Python, Gemini, ChromaDB, and Gradio.**
