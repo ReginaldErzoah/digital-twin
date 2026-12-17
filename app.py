@@ -5,7 +5,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-
 PROJECT_ROOT = Path(__file__).resolve().parent
 
 load_dotenv(PROJECT_ROOT / ".env")
@@ -18,8 +17,8 @@ if not os.getenv("GEMINI_API_KEY"):
     )
 
 
-from digital_twin.document_loader import load_document
 from digital_twin.chunker import chunk_document
+from digital_twin.document_loader import load_document
 from digital_twin.embeddings import embed_documents
 from digital_twin.vector_store import create_vector_store, store_chunks
 
@@ -59,9 +58,8 @@ initialize_knowledge_base()
 
 from digital_twin.app import demo
 
-
 if __name__ == "__main__":
     demo.launch(
         server_name="0.0.0.0",
-        server_port=7860,
+        server_port=7861,
     )
