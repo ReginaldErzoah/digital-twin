@@ -1,5 +1,5 @@
-
 import os
+from typing import Any, cast
 
 from dotenv import load_dotenv
 from google import genai
@@ -21,29 +21,55 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
+def _extract_embeddings(response) -> list[list[float]]:
+    """Extract embedding vectors from a Gemini response."""
+
+    if not response.embeddings:
+        raise ValueError("Gemini returned no embeddings.")
+
+    vectors = []
+
+    for embedding in response.embeddings:
+        if embedding.values is None:
+            raise ValueError("Gemini returned an empty embedding vector.")
+
+        vectors.append(embedding.values)
+
+    return vectors
+
+
 def embed_documents(texts: list[str]) -> list[list[float]]:
-    """Generate embeddings for document chunks."""
+    """
+    Generate embeddings for document chunks.
+    """
 
     if not texts:
         return []
 
     response = client.models.embed_content(
         model=MODEL_NAME,
-        contents=texts,
+        contents=cast(Any, texts),
         config=types.EmbedContentConfig(
             task_type="RETRIEVAL_DOCUMENT",
             output_dimensionality=OUTPUT_DIMENSIONALITY,
         ),
     )
 
-    return [
-        embedding.values
-        for embedding in response.embeddings
-    ]
+    embeddings = _extract_embeddings(response)
+
+    if len(embeddings) != len(texts):
+        raise ValueError(
+            "Gemini returned a different number of embeddings "
+            "than the number of input documents."
+        )
+
+    return embeddings
 
 
 def embed_query(text: str) -> list[float]:
-    """Generate an embedding for a visitor's question."""
+    """
+    Generate an embedding for a visitor's question.
+    """
 
     if not text.strip():
         raise ValueError("Query cannot be empty.")
@@ -57,4 +83,6 @@ def embed_query(text: str) -> list[float]:
         ),
     )
 
-    return response.embeddings[0].values
+    embeddings = _extract_embeddings(response)
+
+    return embeddings[0]
