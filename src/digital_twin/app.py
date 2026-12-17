@@ -1,8 +1,6 @@
-from digital_twin.chat import create_app
 
-
-app = create_app()
+from digital_twin.chat import demo
 
 
 if __name__ == "__main__":
-    app.launch()
+    demo.launch(show_error=True)

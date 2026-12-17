@@ -61,15 +61,15 @@ def chunk_document(
         current_chunk = []
         current_length = 0
 
-        def save_chunk():
-            if current_chunk:
+        def save_chunk(chunk_heading, chunk_words):
+            if chunk_words:
                 chunks.append(
-                    {
-                        "text": f"{heading}\n\n{' '.join(current_chunk)}",
-                        "heading": heading,
-                        "chunk_index": len(chunks),
-                    }
-                )
+                {
+                "text": f"{chunk_heading}\n\n{' '.join(chunk_words)}",
+                "heading": chunk_heading,
+                "chunk_index": len(chunks),
+            }
+        )
 
         for word in words:
 
@@ -77,7 +77,7 @@ def chunk_document(
 
             if current_length + word_length > chunk_size and current_chunk:
 
-                save_chunk()
+                save_chunk(heading, current_chunk)
 
                 # Retain the end of the previous chunk as overlap.
                 overlap_words = []
@@ -96,6 +96,6 @@ def chunk_document(
             current_chunk.append(word)
             current_length += word_length
 
-        save_chunk()
+        save_chunk(heading, current_chunk)
 
     return chunks

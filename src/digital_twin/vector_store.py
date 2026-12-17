@@ -2,7 +2,6 @@ from pathlib import Path
 
 import chromadb
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = PROJECT_ROOT / "chroma_db"
 COLLECTION_NAME = "digital_twin_knowledge"

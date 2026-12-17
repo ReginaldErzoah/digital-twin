@@ -3,7 +3,6 @@ from google.genai import types
 
 from digital_twin.embeddings import client
 
-
 MODEL_NAME = "gemini-3.5-flash-lite"
 
 
