@@ -438,4 +438,4 @@ This project provides practical experience with:
 
 ## 16. License
 
-This project is distributed under the license included in the repository.
+MIT License
