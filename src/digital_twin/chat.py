@@ -1,88 +1,41 @@
 import gradio as gr
 
-from digital_twin.agent import process_question
-from digital_twin.conversation import create_conversation
-from digital_twin.knowledge_index import build_knowledge_index
+from digital_twin.rag_pipeline import ask_question
 
 
-KNOWLEDGE_FILE = "data/knowledge.md"
-
-
-def load_knowledge():
+def respond(message: str, history: list[dict]) -> str:
     """
-    Build the knowledge index when the application starts.
+    Process a visitor's message and return the RAG-generated answer.
     """
 
-    return build_knowledge_index(KNOWLEDGE_FILE)
+    if not message.strip():
+        return "Please enter a question."
 
-
-# Build the knowledge index once.
-knowledge_index = load_knowledge()
-
-
-def chat(message, history, conversation):
-    """
-    Process a user message and update the chat.
-    """
-
-    if conversation is None:
-        conversation = create_conversation()
-
-    response = process_question(
-        message,
-        knowledge_index,
-        conversation
-    )
-
-    updated_history = history + [
-        {"role": "user", "content": message},
-        {"role": "assistant", "content": response}
-    ]
-
-    return "", updated_history, conversation
+    try:
+        return ask_question(message)
+    except Exception:
+        return (
+            "Sorry, I couldn't process your question right now. "
+            "Please try again."
+        )
 
 
 def create_app():
-    """
-    Create and configure the Gradio application.
-    """
+    """Create the Gradio chatbot interface."""
 
-    with gr.Blocks(title="Reginald's Digital Twin") as app:
+    chatbot = gr.ChatInterface(
+        fn=respond,
+        title="Digital Twin Assistant",
+        description=(
+            "Ask me about my professional background, "
+            "skills, projects, education, and experience."
+        ),
+        examples=[
+            "Tell me about Reginald.",
+            "What is Asaase Sense?",
+            "What technologies does Reginald work with?",
+            "Tell me about the UDAQE project.",
+        ],
+    )
 
-        gr.Markdown(
-            """
-            # Reginald's Digital Twin
-
-            Ask questions about my professional background,
-            technical skills, projects, and experience.
-            """
-        )
-
-        chatbot = gr.Chatbot(
-            label="Digital Twin"
-        )
-
-        conversation_state = gr.State(
-            value=create_conversation
-        )
-
-        message = gr.Textbox(
-            placeholder="Ask me something...",
-            label="Your message"
-        )
-
-        message.submit(
-            fn=chat,
-            inputs=[
-                message,
-                chatbot,
-                conversation_state
-            ],
-            outputs=[
-                message,
-                chatbot,
-                conversation_state
-            ]
-        )
-
-    return app
+    return chatbot
