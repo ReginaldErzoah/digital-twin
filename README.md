@@ -1,6 +1,36 @@
-## System Architecture
 
 The Digital Twin is a Retrieval-Augmented Generation (RAG) application. It retrieves relevant information from a personal knowledge base and uses a Large Language Model (LLM) to generate context-grounded responses.
+
+### Project Structure
+
+digital-twin/
+│
+├── data/
+│   └── knowledge.md
+│
+├── chroma_db/              # Generated automatically
+│
+├── src/
+│   └── digital_twin/
+│       ├── __init__.py
+│       ├── config.py
+│       ├── document_loader.py
+│       ├── chunker.py
+│       ├── embeddings.py
+│       ├── vector_store.py
+│       ├── retriever.py
+│       ├── generator.py
+│       ├── rag_pipeline.py
+│       ├── chat.py
+│       └── app.py
+│
+├── tests/
+│
+├── .env
+├── .gitignore
+├── pyproject.toml
+├── uv.lock
+└── README.md
 
 ### Architecture Diagram
 
